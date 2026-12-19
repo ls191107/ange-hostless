@@ -1,0 +1,14 @@
+build:
+  system: docker
+
+dockerfile_path: "./Dockerfile"
+
+# The app stores its state in SQLite and local files. Keep a single replica
+# when using the attached /data disk.
+scaling:
+  min_replicas: 1
+  max_replicas: 1
+
+health_check:
+  type: tcp
+  interval_in_seconds: 10
